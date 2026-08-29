@@ -1,0 +1,34 @@
+{
+  "summary": "Full E2E test of merged Super Admin Dashboard (iteration 41). Backend: 8/8 pytest cases passed (staff-tracking, class-attendance, syllabus-overview, defaulter-staff, ai-insights, auth guard, and regression on all-verticals-summary + vertical-stats). Frontend: Super admin login, /dashboard renders new SuperAdminDashboard with 'Welcome, Super Administrator' + 'Institute Command Center' subtitle, 4 grand-total stat cards (Students 5, Staff 2, Depts 1, Institutes 1), Engineering College vertical auto-selected, all 6 tabs present (Overview/Staff/Attendance/Syllabus/Trends/AI Insights). Overview shows CSE dept row with HOD 'Prof. Sagar'. Staff tab counts: logged_in=0, not_logged=2, filled=0, not_filled=0. Attendance/Trends tabs render. AI Insights 'Generate' button triggers Gemini and returns ~1118-char insight text with DAILY SUMMARY / ALERTS / RECOMMENDATIONS structure. Backup dropdown shows JSON + CSV options. Reset dialog opens with type-to-confirm guard (confirm button disabled while empty). Sidebar 'Executive Dashboard' link removed. Old /executive-dashboard route still accessible directly.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "SuperAdminDashboard - Syllabus tab", "issues": ["With zero syllabus plans, the tab renders but 'Total Plans / On Track / Behind' summary labels were not detected in body text — likely because summary card renders as icons or numbers only when total=0. Consider showing an empty-state message like 'No syllabus plans yet'."]},
+      {"screen": "SuperAdminDashboard - header", "issues": ["Header shows 'Welcome, Super Administrator' but the top-left page title in DashboardLayout still just says 'Dashboard' — that is fine and matches sidebar nav."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_super_admin_dashboard_v41.py",
+    "/app/test_reports/pytest/v41_results.xml"
+  ],
+  "action_items": [
+    "OPTIONAL: Add explicit empty-state UI in Syllabus tab when no active plans exist (currently blank/unclear).",
+    "OPTIONAL: Consider removing the /executive-dashboard route entirely (old page still reachable by direct URL) if intent was full merge."
+  ],
+  "critical_code_review_comments": [
+    "executive.py get_ai_insights model 'gemini-3-flash-preview' — confirm this string is the correct current identifier for emergentintegrations LlmChat (works today, but may need updating).",
+    "syllabus 'on_track' threshold hardcoded at 40% inside get_syllabus_overview — consider making it configurable.",
+    "get_defaulter_staff considers weekday()<6 (Mon-Sat) as working days — hardcoded; should be config-driven per institute.",
+    "reset endpoint still uses `data: dict = {}` mutable default (already flagged in iter 40) — safe today because dict is not mutated, but Pydantic model preferred."
+  ],
+  "updated_files": ["/app/backend/tests/test_super_admin_dashboard_v41.py"],
+  "success_rate": {"backend": "100% (8/8)", "frontend": "100% (all 6 tabs + backup + reset guard + sidebar + AI insight generation)"},
+  "test_credentials": "Super admin admin@sginstitute.in / Sgi@6811#@!, vertical_id 71ca9fa5-b145-4072-aafa-76cbd7649672",
+  "seed_data_creation": "None - used existing seed data.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Merged Super Admin Dashboard fully working. Backend endpoints staff-tracking, class-attendance, syllabus-overview, defaulter-staff, ai-insights all return expected shapes with correct auth. AI insights use Gemini via emergentintegrations and return real text (~1KB) in ~10s. Reset endpoint was intentionally NOT executed with correct confirm — only guard verified (button disabled while confirm empty). Old /executive-dashboard route still exists in App.js by design.",
+  "rca of the issue": "N/A - no issues found"
+}

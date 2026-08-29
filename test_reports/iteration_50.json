@@ -1,0 +1,29 @@
+{
+  "summary": "Full backend + frontend testing of iteration 50 new features (My Register, ClassAttendanceDetail dialog, tolerant staff-accountability). Backend pytest 8/8 PASS including: GET /api/attendance/my-register returns day-wise entries with merged practical slots [1,2] and time '10:15 - 12:15'; GET /api/executive/class-attendance-detail returns present/absent/unmarked student name lists + slot-wise status (super_admin+X-Vertical-ID and HOD-same-dept: 200; HOD-other-dept: 403; lecturer: 403); staff-accountability tolerant match verified — inserted temp TT slot 1 with subject A for test.lecturer; attendance marked under different subject B by same lecturer at same slot → slot NOT missed. Uncovered slot 3 for same lecturer with no attendance → correctly appears in missed_classes. Edit-request duplicate returns 400 'already pending'. Frontend as lecturer: /attendance -> tab-register renders 3 day cards (Today Wiring Practice Lab merged slots 1&2, Wed 8 Jul Data Structures, Sun 5 Jul); today entry shows 'Edit via Manual tab' badge; past entries have Edit buttons; opening edit dialog + entering reason + Send Request created request; duplicate submission returned error. As super_admin: Overview -> dept-row-0 expand -> class-row-0-0 opens ClassAttendanceDetail dialog with Present(1)/Absent(0)/Not Marked(1) lists; Attendance tab -> att-class-row-0 opens same dialog. All required data-testids present and working.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "MyAttendanceRegister", "issue": "Hydration warning: '<p> cannot contain a nested <div>' — Badge (renders as <div>) placed inside <p> at line 73-76 of MyAttendanceRegister.jsx (day header). Same pattern as previously flagged in AcademicMonitoringPage.jsx. Fix: change <p className='text-sm font-semibold text-stone-800 mb-2'> to <div> (or move Badge out of <p>).", "selector": "MyAttendanceRegister.jsx line 73", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_v50_register_detail.py", "/app/test_reports/pytest/v50_results.xml"],
+  "action_items": [
+    "Fix hydration warning in MyAttendanceRegister.jsx line 73: replace outer <p> that wraps Badge with a <div> (or move Badge sibling out of <p>)."
+  ],
+  "critical_code_review_comments": [
+    "attendance.py my-register practical merge assumes slots come in ascending order — sorted() at line 227 handles this correctly; multi-batch practicals (batch key part of grouping) also handled distinctly. OK.",
+    "executive.py class-attendance-detail tolerant matching (marked_by_keys) mirrors staff-accountability logic and works correctly. Reused subject_ids and lecturer_ids in $or query — good.",
+    "executive.py staff-accountability tolerant match (line 319) may falsely hide a REAL missed slot if the same lecturer marked attendance for ANOTHER subject/class at the same slot number (e.g., a substitute lecturer marks class X in slot 3 but is scheduled to also teach class Y in slot 3 — the second slot would be tolerantly hidden). Acceptable trade-off for now (documented as 'tolerant'), but could be tightened to also match branch+year+division if false-hiding becomes an issue.",
+    "MyAttendanceRegister.jsx: hydration bug (see above).",
+    "ClassAttendanceDetail.jsx uses executiveAPI.getClassAttendanceDetail — verify axios instance sends X-Vertical-ID header from context for super_admin path (works in tests, seems fine)."
+  ],
+  "updated_files": ["/app/backend/tests/test_v50_register_detail.py"],
+  "success_rate": {"backend": "100% (8/8)", "frontend": "~95% (all core flows work; 1 hydration warning)"},
+  "test_credentials": "admin@sginstitute.in / Sgi@6811#@! (super_admin, X-Vertical-ID: 71ca9fa5-b145-4072-aafa-76cbd7649672); sagar@sginstitute.in / password (HOD CSE); test.lecturer@sginstitute.in / Lect@123 (lecturer)",
+  "seed_data_creation": "During pytest run: temporary TEST-prefixed subjects (2-3), timetable docs (2), attendance records (1) inserted and DELETED in fixture teardown. One TEST_ edit-request also cleaned up. No residual data. NOTE: created ONE real edit_request via UI (TEST reason from playwright) for Data Structures 2026-07-08 slot 1 by test.lecturer — not cleaned up (dialog closed on duplicate error before cleanup). HOD sagar can approve/reject it or main agent can delete via db.attendance_edit_requests.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All new v50 features verified working: my-register (merged practicals), class-attendance-detail (student name lists + slot status), tolerant staff-accountability, edit-request duplicate detection. Only pending UI fix: hydration <p>-wrapping-Badge in MyAttendanceRegister.jsx line 73. Regression: existing IAM module + super_admin dashboard load cleanly (no console errors other than the noted hydration warning). Data note: today is Tuesday 2026-07-14; CSE Y2A timetable exists only for Wed/Sat, so class-detail slots list is empty on Tuesdays (expected 'No classes scheduled today for this class' text)."
+}

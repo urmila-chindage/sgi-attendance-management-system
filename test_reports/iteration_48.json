@@ -1,0 +1,37 @@
+{
+  "summary": "Frontend E2E of the batch of features. VERIFIED: Student MOBILE login (label 'Mobile Number', placeholder 'Enter registered mobile number') via 9876500011/student123 -> dashboard; Parent MOBILE login (auto-provisioned 'Parent of New Student One') via 9998887771/Sgi@123 -> dashboard; HOD Manage Lecturers table has 'Last Login' column with data-testid=last-login-<id> — Test Lecturer shows '08 Jul, 02:45 am', others show red 'Never' badges; Edit-requests-card renders on Attendance page for both lecturer and HOD showing the previously-approved request tagged 'Used'. NOT VERIFIABLE in current preview: (a) Today-tab submitted-badge-1 + edit-attendance-btn-1 — lecturer has zero classes scheduled today (Wednesday); seed has Data Structures on day_of_week=1 (Tuesday). (b) Full lecturer past-date edit-request creation via Manual tab BLOCKED by a critical backend 500 on /api/subjects (missing 'credits' field in SubjectResponse). Consequently the HOD Approve button (data-testid approve-edit-<id>) also cannot be exercised because no NEW pending request could be created.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "GET /api/subjects", "issue": "500 Internal Server Error — pydantic ValidationError: 1 validation error for SubjectResponse -> 'credits' Field required. Some subject documents in Mongo lack the 'credits' field. Blocks lecturer Manual attendance flow (Subject dropdown empty) and therefore blocks the entire past-date edit-request creation test.", "priority": "CRITICAL"}
+    ],
+    "minor": [
+      {"endpoint": "n/a", "issue": "bcrypt version read warning in backend logs (passlib AttributeError on __about__). Non-blocking but noisy."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Lecturer Today tab", "issue": "Shows 'No classes scheduled for Wednesday' — cannot verify submitted-badge-1 / edit-attendance-btn-1 today. This is a SEED-DATA problem (only slot on day_of_week=1 Tuesday), not a code bug per se, but blocks the requested UI verification.", "affected_selectors": ["submitted-badge-1", "edit-attendance-btn-1", "attendance-date-badge", "edit-mode-badge"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix /api/subjects 500: either make 'credits' Optional in SubjectResponse or backfill/normalize existing subject documents with credits=<default>. Verify with curl -H 'Authorization: Bearer <lect-token>' /api/subjects?branch=Computer%20Science%20%26%20Engineering&year=2 returns 200.",
+    "Re-seed / add a Wednesday (or the current weekday) timetable slot for test.lecturer@sginstitute.in with Data Structures Y2 A slot 1 AND mark today's attendance so submitted-badge-1 + edit-attendance-btn-1 can be observed in the Today tab. Alternatively parameterize the seed to always include a slot on the current weekday.",
+    "After the 2 fixes above, re-run: (i) Lecturer Today tab -> submitted-badge-1 visible, click card -> toast 'already submitted', click edit-attendance-btn-1 -> attendance-date-badge + edit-mode-badge visible + prefilled statuses; (ii) Lecturer Manual tab past-date 2026-07-05 slot 2 -> edit-request-dialog opens -> submit -> success toast -> pending request appears in edit-requests-card; (iii) HOD approve-edit-<id> button click updates status."
+  ],
+  "critical_code_review_comments": [
+    "backend: SubjectResponse enforces 'credits' as required but the seed / historical data does not set it -> every /api/subjects call 500s for lecturers. Either make credits Optional[int]=None or backfill DB. This is a regression that also affects any downstream subject fetch UI.",
+    "AttendancePage 'Today' tab correctness depends on today's weekday; consider showing all lecturer slots grouped by day when today has none, so testers/users can still edit past submissions from the Today view. Right now Today = only current weekday and there is no 'view another day' toggle for lecturers besides Manual tab.",
+    "The edit-requests-card in Lecturer view shows the request as 'Used' (already consumed) — good UX. But the card is always rendered even when the only request is Used/Rejected; consider filtering out terminal-state entries after N days to reduce clutter."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (not exhaustively tested; 1 critical 500 observed)", "frontend": "~55% (3 of 6 flows fully verified; 3 flows blocked by backend 500 and seed data)"},
+  "test_credentials": "Lecturer test.lecturer@sginstitute.in / Lect@123; HOD sagar@sginstitute.in / password; Student mobile 9876500011 / student123; Parent mobile 9998887771 / Sgi@123",
+  "seed_data_creation": "None. Existing seed has lecturer timetable only on day_of_week=1 (Tuesday). Only pre-existing edit-request (2026-07-05 slot 2) is in 'Used' state.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Verify /api/subjects returns 200 first (curl) before re-attempting Manual attendance UI. Today's weekday matters for the Today tab; seed a slot on today's weekday or override system clock. Existing edit-request id ed6e5f2b-3b3b-431f-9424-1e8ebc0957e7 is Used. HOD has approve-edit-<id> and reject-edit-<id> buttons that only appear for status='pending'.",
+  "rca of the issue": "GET /api/subjects fails with pydantic ValidationError because SubjectResponse declares 'credits' as required but subject documents in Mongo do not have this field. Repro: login as lecturer, open Attendance -> Manual tab, choose Branch=CSE + Year=Second Year, observe 'Failed to fetch subjects' toast and Subject dropdown remains empty; backend logs show 'pydantic_core._pydantic_core.ValidationError: 1 validation error for SubjectResponse credits Field required'. Fix: make credits Optional in SubjectResponse OR run a one-time DB migration to set credits=3 (or subject-type default) on all subjects missing the field."
+}

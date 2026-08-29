@@ -1,0 +1,31 @@
+{
+  "summary": "Iteration 44: Verified password change endpoint + vertical scoping on 8 remaining modules + department rename cascade. Backend 12/12 pytest cases passed. Frontend ProfilePage /profile password change form correctly calls /api/auth/change-password (wrong current -> 400, success -> 200, revert -> 200, success toast shown).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_vertical_scoping_and_password_v44.py",
+    "/app/test_reports/pytest/v44.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "verticals.update_department cascades name change across users, subjects, classes, timetable, infrastructure, mentor_batches, syllabus_plans, lecture_adjustments, special_events, notices. Good — but note the cascade only fires when name key is present in payload; delete_department does NOT cascade (may orphan users.department). Consider blocking dept deletion if any users still reference it, or cascading delete/rename to 'Unassigned'.",
+    "auth/change-password uses .strip() on new_password which will silently drop leading/trailing spaces — acceptable but document it.",
+    "Password min length is 6 chars (weak). Consider raising to 8 with complexity requirements for admin/HOD roles."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_vertical_scoping_and_password_v44.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "HOD sagar@sginstitute.in / password (role=hod). Super Admin admin@sginstitute.in / Sgi@6811#@! (role=super_admin). Login response returns access_token.",
+  "seed_data_creation": "test_department_rename_cascades creates TEST_DEPT_<uuid> department + TEST lecturer user, verifies user.department cascades to renamed value, then cleans both up.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Password change: POST /api/auth/change-password {current_password,new_password} — 401 unauth, 400 wrong current, 200 success. Vertical scoping now supported (accepts X-Vertical-ID header, returns 200) on: /api/mentor-batches, /api/notices, /api/special-events, /api/marks, /api/invites, /api/syllabus/plans, /api/lecture-adjustments, /api/hod/accounts-status. Department PUT /api/institute/departments/{id} cascades name to 10 collections. Frontend /profile route wired to profileAPI.changePassword -> /auth/change-password. Bugs (2)/(3) 'syllabus completion after attendance' and 'adjustments slots not available' were NOT covered in this iteration's test scope — they were listed in the original problem statement but not in the features_or_bugs_to_test list."
+}

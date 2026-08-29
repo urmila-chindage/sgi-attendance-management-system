@@ -1,0 +1,810 @@
+/* SGI Attendance System - Custom Styles */
+
+/* ==================== CSS VARIABLES ==================== */
+:root {
+    --primary: #A81818;
+    --primary-hover: #8B1414;
+    --sidebar-bg: linear-gradient(180deg, #1C1917 0%, #292524 100%);
+    --mobile-breakpoint: 640px;
+    --tablet-breakpoint: 768px;
+    --touch-target: 44px;
+}
+
+/* ==================== LOGIN PAGE ==================== */
+.login-hero {
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(168, 24, 24, 0.6)),
+        url('https://images.unsplash.com/photo-1664273891579-22f28332f3c4?crop=entropy&cs=srgb&fm=jpg&q=85');
+    background-size: cover;
+    background-position: center;
+}
+
+/* ==================== DASHBOARD SIDEBAR ==================== */
+.sidebar {
+    background: var(--sidebar-bg);
+}
+
+.sidebar-item {
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.sidebar-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-item.active {
+    background-color: rgba(168, 24, 24, 0.8);
+}
+
+/* Touch-friendly sidebar items on mobile */
+@media (max-width: 1024px) {
+    .sidebar-item {
+        padding: 0.875rem 1rem !important;
+        min-height: var(--touch-target);
+    }
+}
+
+/* ==================== STATS CARDS ==================== */
+.stat-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #E7E5E4;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Mobile stat cards - compact layout */
+@media (max-width: 640px) {
+    .stat-card {
+        border-radius: 8px;
+    }
+    
+    .stat-card .text-3xl {
+        font-size: 1.5rem !important;
+    }
+    
+    .stat-card p {
+        font-size: 0.75rem !important;
+    }
+    
+    .stat-card [class*="CardContent"] {
+        padding: 1rem !important;
+    }
+    
+    .stat-card .p-6 {
+        padding: 0.875rem !important;
+    }
+    
+    .stat-card .p-3 {
+        padding: 0.5rem !important;
+    }
+    
+    .stat-card .h-6 {
+        height: 1.25rem !important;
+        width: 1.25rem !important;
+    }
+}
+
+/* ==================== ATTENDANCE STATUS BADGES ==================== */
+.status-present {
+    background-color: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+}
+
+.status-absent {
+    background-color: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+}
+
+/* ==================== ROLE SELECTOR TABS ==================== */
+.role-tab {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.role-tab:hover:not(.active) {
+    background-color: #FEF2F2;
+}
+
+.role-tab.active {
+    background-color: #A81818;
+    color: white;
+}
+
+/* ==================== TIMETABLE GRID ==================== */
+.timetable-cell {
+    min-height: 80px;
+    transition: background-color 0.2s ease;
+}
+
+.timetable-cell:hover {
+    background-color: #FEF2F2;
+}
+
+.timetable-cell.theory {
+    border-left: 3px solid #A81818;
+}
+
+.timetable-cell.practical {
+    border-left: 3px solid #F59E0B;
+}
+
+/* Mobile-friendly timetable */
+@media (max-width: 768px) {
+    .timetable-cell {
+        min-height: 60px;
+        font-size: 0.75rem;
+    }
+}
+
+/* ==================== CHART CONTAINER ==================== */
+.chart-container {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #E7E5E4;
+    padding: 24px;
+}
+
+@media (max-width: 640px) {
+    .chart-container {
+        padding: 12px;
+        border-radius: 8px;
+    }
+    
+    .chart-container [class*="CardHeader"] {
+        padding: 0.75rem !important;
+    }
+    
+    .chart-container [class*="CardContent"] {
+        padding: 0.75rem !important;
+    }
+}
+
+/* ==================== FORM INPUTS ==================== */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #A81818;
+    box-shadow: 0 0 0 3px rgba(168, 24, 24, 0.1);
+}
+
+/* ==================== BUTTONS ==================== */
+.btn-primary {
+    background-color: #A81818;
+    color: white;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover {
+    background-color: #8B1414;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background-color: white;
+    color: #44403C;
+    border: 1px solid #E7E5E4;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #FAFAF9;
+    border-color: #D6D3D1;
+}
+
+/* ==================== MODAL OVERLAY ==================== */
+.modal-overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+/* ==================== LOADING SPINNER ==================== */
+.spinner {
+    border: 3px solid #E7E5E4;
+    border-top: 3px solid #A81818;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==================== MOBILE RESPONSIVE STYLES ==================== */
+
+/* ==================== RESPONSIVE CONTAINERS ==================== */
+.responsive-container {
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+    .responsive-container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .responsive-container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* ==================== MOBILE TABLES ==================== */
+.table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.table-responsive::-webkit-scrollbar {
+    height: 6px;
+}
+
+.table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.table-responsive table {
+    min-width: 600px;
+}
+
+@media (max-width: 640px) {
+    .table-responsive th,
+    .table-responsive td {
+        padding: 0.5rem 0.375rem !important;
+        font-size: 0.75rem !important;
+        white-space: nowrap;
+    }
+    
+    .table-responsive th:first-child,
+    .table-responsive td:first-child {
+        position: sticky;
+        left: 0;
+        background: white;
+        z-index: 1;
+    }
+}
+
+/* Mobile card view for tables - converts rows to cards */
+@media (max-width: 640px) {
+    .mobile-card-view {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .mobile-card-view .table-row {
+        display: block;
+        padding: 1rem;
+        background: white;
+        border-radius: 0.75rem;
+        border: 1px solid #E7E5E4;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    
+    .mobile-card-view .table-row > div {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid #F5F5F4;
+    }
+    
+    .mobile-card-view .table-row > div:last-child {
+        border-bottom: none;
+    }
+}
+
+/* ==================== RESPONSIVE GRIDS ==================== */
+@media (max-width: 640px) {
+    .mobile-stack {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    
+    .mobile-grid-1 {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .mobile-grid-2 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* ==================== RESPONSIVE TYPOGRAPHY ==================== */
+@media (max-width: 640px) {
+    .mobile-text-sm {
+        font-size: 0.875rem !important;
+    }
+    
+    .mobile-text-xs {
+        font-size: 0.75rem !important;
+    }
+    
+    /* Page headers */
+    h1.font-heading,
+    .font-heading.text-2xl {
+        font-size: 1.375rem !important;
+    }
+    
+    /* Card titles */
+    .font-heading.text-lg {
+        font-size: 1rem !important;
+    }
+    
+    /* Welcome banner */
+    .text-2xl.lg\\:text-3xl {
+        font-size: 1.25rem !important;
+    }
+}
+
+/* ==================== TOUCH-FRIENDLY ELEMENTS ==================== */
+@media (max-width: 640px) {
+    /* Minimum touch target size */
+    button, 
+    [role="button"],
+    .btn-primary,
+    .btn-secondary,
+    [data-testid] {
+        min-height: 40px;
+    }
+    
+    /* Form inputs - prevent iOS zoom */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    select,
+    textarea,
+    [role="combobox"] {
+        font-size: 16px !important;
+        min-height: var(--touch-target);
+    }
+    
+    /* Checkbox and radio buttons */
+    input[type="checkbox"],
+    input[type="radio"] {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* ==================== RESPONSIVE SPACING ==================== */
+@media (max-width: 640px) {
+    .space-y-8 > * + * {
+        margin-top: 1.25rem !important;
+    }
+    
+    .space-y-6 > * + * {
+        margin-top: 1rem !important;
+    }
+    
+    .gap-6 {
+        gap: 1rem !important;
+    }
+    
+    .gap-4 {
+        gap: 0.75rem !important;
+    }
+    
+    .p-6 {
+        padding: 1rem !important;
+    }
+    
+    .p-8 {
+        padding: 1.25rem !important;
+    }
+    
+    .lg\\:p-8 {
+        padding: 1rem !important;
+    }
+}
+
+/* ==================== HIDE/SHOW MOBILE ELEMENTS ==================== */
+@media (max-width: 640px) {
+    .hide-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: 641px) {
+    .show-mobile-only {
+        display: none !important;
+    }
+}
+
+/* ==================== RESPONSIVE DIALOGS/MODALS ==================== */
+@media (max-width: 640px) {
+    [role="dialog"],
+    [data-radix-popper-content-wrapper] [role="dialog"] {
+        width: calc(100vw - 1.5rem) !important;
+        max-width: none !important;
+        margin: 0.75rem !important;
+        max-height: calc(100vh - 3rem) !important;
+        border-radius: 12px !important;
+    }
+    
+    [role="dialog"] [class*="DialogContent"] {
+        padding: 1rem !important;
+    }
+    
+    [role="dialog"] [class*="DialogHeader"] {
+        padding-bottom: 0.75rem !important;
+    }
+}
+
+/* ==================== RESPONSIVE TABS ==================== */
+@media (max-width: 640px) {
+    [role="tablist"] {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+    
+    [role="tab"] {
+        flex: 1;
+        min-width: 0;
+        font-size: 0.75rem !important;
+        padding: 0.5rem 0.5rem !important;
+        justify-content: center;
+    }
+    
+    [role="tab"] svg {
+        width: 14px;
+        height: 14px;
+        margin-right: 4px;
+    }
+}
+
+/* ==================== RESPONSIVE CARDS ==================== */
+@media (max-width: 640px) {
+    [class*="Card"] {
+        border-radius: 8px !important;
+    }
+    
+    [class*="CardHeader"] {
+        padding: 0.875rem !important;
+    }
+    
+    [class*="CardContent"] {
+        padding: 0.875rem !important;
+    }
+    
+    [class*="CardTitle"] {
+        font-size: 0.9375rem !important;
+    }
+}
+
+/* ==================== RESPONSIVE WELCOME BANNERS ==================== */
+@media (max-width: 640px) {
+    .rounded-2xl {
+        border-radius: 12px !important;
+    }
+    
+    /* Date badge in welcome section */
+    .bg-white\\/10 {
+        padding: 0.375rem 0.75rem !important;
+        font-size: 0.75rem !important;
+    }
+    
+    /* Role badges in welcome section */
+    .rounded-full.text-sm {
+        font-size: 0.6875rem !important;
+        padding: 0.25rem 0.5rem !important;
+    }
+}
+
+/* ==================== RESPONSIVE FILTERS ==================== */
+@media (max-width: 640px) {
+    /* Stack filter grids on mobile */
+    .grid.grid-cols-1.sm\\:grid-cols-2,
+    .grid.grid-cols-1.sm\\:grid-cols-3,
+    .grid.sm\\:grid-cols-2,
+    .grid.lg\\:grid-cols-5,
+    .grid.lg\\:grid-cols-6 {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.625rem !important;
+    }
+    
+    /* Search input full width */
+    .lg\\:col-span-2 {
+        grid-column: span 1 !important;
+    }
+}
+
+/* ==================== RESPONSIVE SELECT TRIGGERS ==================== */
+@media (max-width: 640px) {
+    [data-testid*="select"] {
+        min-height: 40px;
+    }
+    
+    [role="combobox"] span {
+        font-size: 0.875rem !important;
+    }
+}
+
+/* ==================== RESPONSIVE PROGRESS BARS ==================== */
+@media (max-width: 640px) {
+    .branch-progress-row {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.375rem !important;
+    }
+    
+    .branch-progress-row .w-28 {
+        width: auto !important;
+    }
+    
+    .branch-progress-row .w-20,
+    .branch-progress-row .w-24 {
+        width: auto !important;
+        text-align: left !important;
+    }
+}
+
+/* ==================== MOBILE BOTTOM NAVIGATION ==================== */
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        border-top: 1px solid #E7E5E4;
+        padding: 0.5rem;
+        padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+        justify-content: space-around;
+        z-index: 40;
+        box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .mobile-bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5rem;
+        color: #78716C;
+        font-size: 0.625rem;
+        min-width: var(--touch-target);
+    }
+    
+    .mobile-bottom-nav a.active {
+        color: #A81818;
+    }
+    
+    .mobile-bottom-nav svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-bottom: 0.25rem;
+    }
+}
+
+/* ==================== MOBILE ATTENDANCE LIST ==================== */
+@media (max-width: 640px) {
+    .attendance-student-row {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.75rem !important;
+    }
+    
+    .attendance-student-row > div:last-child {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+    }
+    
+    .attendance-student-row button {
+        flex: 1;
+        max-width: 100px;
+    }
+}
+
+/* ==================== RESPONSIVE TIMETABLE ==================== */
+@media (max-width: 768px) {
+    .timetable-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .timetable-table table {
+        min-width: 700px;
+    }
+    
+    .timetable-table th,
+    .timetable-table td {
+        padding: 0.5rem 0.375rem;
+        font-size: 0.75rem;
+    }
+    
+    .timetable-table th:first-child,
+    .timetable-table td:first-child {
+        position: sticky;
+        left: 0;
+        background: inherit;
+        z-index: 1;
+    }
+}
+
+/* ==================== SAFE AREA FOR NOTCHED PHONES ==================== */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .safe-area-bottom {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    
+    main {
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .print-full-width {
+        width: 100% !important;
+    }
+    
+    .sidebar {
+        display: none !important;
+    }
+    
+    .lg\\:pl-64 {
+        padding-left: 0 !important;
+    }
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ==================== SKELETON LOADING ==================== */
+.skeleton {
+    background: linear-gradient(90deg, #F5F5F4 25%, #E7E5E4 50%, #F5F5F4 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* ==================== LECTURER DASHBOARD MOBILE ==================== */
+@media (max-width: 640px) {
+    .mentor-batch-card {
+        flex-direction: column !important;
+        gap: 0.75rem;
+    }
+    
+    .mentor-batch-card > div:last-child {
+        width: 100%;
+    }
+    
+    .mentor-batch-card button {
+        width: 100%;
+    }
+}
+
+/* ==================== VOICE NOTIFICATIONS PAGE MOBILE ==================== */
+@media (max-width: 640px) {
+    .voice-settings-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .call-history-item {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 0.5rem !important;
+    }
+}
+
+/* ==================== PROFILE PAGE MOBILE ==================== */
+@media (max-width: 640px) {
+    .profile-form-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ==================== RESPONSIVE BADGE SIZES ==================== */
+@media (max-width: 640px) {
+    [class*="Badge"],
+    .badge,
+    .px-2\\.5.py-1.rounded-full {
+        font-size: 0.625rem !important;
+        padding: 0.125rem 0.375rem !important;
+    }
+}
+
+/* ==================== IMPROVED SCROLLBAR STYLING ==================== */
+@media (max-width: 640px) {
+    ::-webkit-scrollbar {
+        width: 4px;
+        height: 4px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 2px;
+    }
+}
+
+/* ==================== FLEX WRAP UTILITIES ==================== */
+@media (max-width: 640px) {
+    .flex-wrap-mobile {
+        flex-wrap: wrap !important;
+    }
+    
+    .flex-col-mobile {
+        flex-direction: column !important;
+    }
+}
+
+/* ==================== ACTION BUTTONS ROW ==================== */
+@media (max-width: 640px) {
+    .action-buttons-row {
+        flex-direction: column !important;
+        gap: 0.5rem !important;
+    }
+    
+    .action-buttons-row button {
+        width: 100%;
+        justify-content: center;
+    }
+}

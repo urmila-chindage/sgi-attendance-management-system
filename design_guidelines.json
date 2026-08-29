@@ -1,0 +1,190 @@
+{
+  "typography": {
+    "font_family": {
+      "heading": "Playfair Display, serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+      "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+      "h3": "text-2xl font-semibold",
+      "body_lg": "text-lg leading-relaxed",
+      "body_base": "text-base leading-relaxed",
+      "caption": "text-sm text-muted-foreground"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');"
+    ]
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#A81818",
+        "foreground": "#FFFFFF",
+        "50": "#FEF2F2",
+        "100": "#FEE2E2",
+        "200": "#FECACA",
+        "300": "#FCA5A5",
+        "400": "#F87171",
+        "500": "#EF4444",
+        "600": "#DC2626",
+        "700": "#B91C1C",
+        "800": "#991B1B",
+        "900": "#7F1D1D"
+      },
+      "secondary": {
+        "DEFAULT": "#F59E0B",
+        "foreground": "#0F172A",
+        "50": "#FFFBEB",
+        "500": "#F59E0B",
+        "700": "#B45309"
+      },
+      "background": "#FAFAF9",
+      "surface": "#FFFFFF",
+      "text": {
+        "primary": "#1C1917",
+        "secondary": "#57534E",
+        "muted": "#A8A29E"
+      },
+      "border": "#E7E5E4",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444"
+    },
+    "theme_strategy": "light_preferred_with_dark_toggle",
+    "semantic_usage": {
+      "brand_primary": "Use #A81818 for primary buttons, active states, and key branding elements.",
+      "brand_accent": "Use #F59E0B for highlights, ratings (stars), and important notifications.",
+      "background_base": "Use #FAFAF9 (Stone-50) for the main app background to create a warm, paper-like academic feel.",
+      "card_surface": "Use #FFFFFF with subtle borders for dashboard cards."
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": {
+      "overlay": "bg-white/80 backdrop-blur-md border border-white/20 shadow-xl",
+      "usage": "Use for sticky headers, modal overlays, and the login form container."
+    },
+    "shadows": {
+      "card": "shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-shadow duration-300",
+      "float": "shadow-[0_12px_32px_rgba(168,24,24,0.15)]"
+    },
+    "borders": {
+      "default": "border border-stone-200",
+      "active": "border-red-200 ring-2 ring-red-50"
+    },
+    "textures": {
+      "noise": "opacity-[0.015] pointer-events-none fixed inset-0 z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"
+    }
+  },
+  "layout": {
+    "grid_system": {
+      "dashboard": "grid grid-cols-1 md:grid-cols-12 gap-6 p-6 md:p-8",
+      "bento_cards": {
+        "hero": "col-span-1 md:col-span-8 lg:col-span-8 row-span-2",
+        "stat_box": "col-span-1 md:col-span-4 lg:col-span-4",
+        "list_vertical": "col-span-1 md:col-span-4 row-span-2",
+        "action_panel": "col-span-1 md:col-span-12 lg:col-span-4"
+      }
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-10",
+      "section_gap": "gap-8 md:gap-12",
+      "internal_card_padding": "p-6"
+    },
+    "alignment": {
+      "text": "text-left",
+      "numbers": "tabular-nums"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#A81818] hover:bg-[#8B1414] text-white rounded-md px-6 py-2.5 font-medium shadow-sm transition-all active:scale-95",
+      "secondary": "bg-white border border-stone-200 text-stone-700 hover:bg-stone-50 rounded-md px-6 py-2.5 font-medium transition-all",
+      "ghost": "text-stone-600 hover:text-[#A81818] hover:bg-red-50 rounded-md px-4 py-2 transition-colors"
+    },
+    "cards": {
+      "base": "bg-white rounded-xl border border-stone-100 shadow-sm overflow-hidden",
+      "interactive": "cursor-pointer hover:border-red-100 hover:shadow-md transition-all duration-300"
+    },
+    "inputs": {
+      "base": "h-11 rounded-md border-stone-200 bg-white px-3 py-2 text-sm ring-offset-white file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-stone-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A81818] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    },
+    "badges": {
+      "success": "bg-emerald-50 text-emerald-700 border border-emerald-100 px-2.5 py-0.5 rounded-full text-xs font-medium",
+      "warning": "bg-amber-50 text-amber-700 border border-amber-100 px-2.5 py-0.5 rounded-full text-xs font-medium",
+      "error": "bg-red-50 text-red-700 border border-red-100 px-2.5 py-0.5 rounded-full text-xs font-medium",
+      "neutral": "bg-stone-100 text-stone-600 border border-stone-200 px-2.5 py-0.5 rounded-full text-xs font-medium"
+    }
+  },
+  "images": {
+    "login_hero": {
+      "url": "https://images.unsplash.com/photo-1664273891579-22f28332f3c4?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "alt": "Sanjay Ghodawat Institute Campus Building",
+      "usage": "Full height background on the left side of the login page."
+    },
+    "dashboard_widgets": [
+      {
+        "url": "https://images.unsplash.com/photo-1741699428553-41c8e5bd894d?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Students studying in library",
+        "usage": "Cover image for 'Student Performance' or 'Library' widget."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1736066330610-c102cab4e942?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Professor teaching in classroom",
+        "usage": "Cover image for 'Faculty Management' or 'Timetable' widget."
+      }
+    ],
+    "logo": {
+      "url": "https://www.sginstitute.in/static/media/SGI.e32ba625.jpg",
+      "alt": "Sanjay Ghodawat Institute Logo",
+      "usage": "Header and Login branding."
+    }
+  },
+  "motion": {
+    "transitions": "transition-all duration-200 ease-in-out",
+    "hover_effects": "hover:-translate-y-0.5",
+    "page_transition": {
+      "initial": { "opacity": 0, "y": 10 },
+      "animate": { "opacity": 1, "y": 0 },
+      "exit": { "opacity": 0, "y": -10 },
+      "transition": { "duration": 0.3 }
+    }
+  },
+  "accessibility": {
+    "contrast_check": "Ensure all text on the Red primary background is pure White. Ensure text on Stone-50 background is Stone-900.",
+    "focus_states": "Visible focus rings using the primary red color.",
+    "aria_labels": "Required for all icon-only buttons."
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'lucide-react' for icons, 'recharts' for charts, 'framer-motion' for animations, and 'date-fns' for date handling.",
+    "2. THEME: Implement the 'Institutional Trust' theme. Use the custom Red (#A81818) as the core brand color. Do not use default Tailwind red.",
+    "3. LAYOUT: Build a responsive sidebar layout for the dashboard. The sidebar should be collapsible on mobile.",
+    "4. LOGIN: Create a split-screen login page. Left side: Campus image with overlay. Right side: Tabbed login form (Principal, HOD, Lecturer, Student, Parent).",
+    "5. DASHBOARD: Use the 'Bento' grid strategy. Principal's dashboard should be the most data-heavy with charts. HOD's should focus on management lists.",
+    "6. COMPONENTS: Use Shadcn UI components but customize them with the 'stone' and 'red' palette defined above. Override default radii to 'rounded-md' or 'rounded-xl' (avoid full rounded unless for pills).",
+    "7. CHARTS: Use Recharts. Style them to match the theme (Red lines/bars, Stone grid lines).",
+    "8. MOCK DATA: Create a robust mock data file for all roles (Attendance records, Marks, Timetables) to make the demo functional.",
+    "9. TESTING: Add 'data-testid' to all interactive elements (buttons, inputs, tabs)."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: 'transition: all'. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms.",
+    "You MUST NOT center align the app container, ie do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style.",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Create new components that match the style and conventions of existing components when needed.",
+    "Examine existing components to understand the project's component patterns before creating new ones.",
+    "Components MUST use named exports (export const ComponentName = ...).",
+    "Pages MUST use default exports (export default function PageName() {...}).",
+    "Use 'sonner' for toasts. Sonner component are located in '/app/src/components/ui/sonner.tsx'."
+  ]
+}

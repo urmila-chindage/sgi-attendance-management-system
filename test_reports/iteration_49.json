@@ -1,0 +1,33 @@
+{
+  "summary": "Full E2E of new IAM module. Backend: 15/15 pytest cases PASS (checklist seed=35 & idempotent, admin CRUD, non-admin 403, my-role coord+admin, coordinator dup-guard & non-admin 403, staff-subjects with permission check, reviews hierarchy for lecturer/HOD/admin, invalid round 4 rejected, upsert same key, completion_pct=50%, non-coordinator submit 403). Frontend as lecturer(coordinator) test.lecturer: Academic Monitoring nav visible -> page loads with all 4 tabs (conduct-review/reports/checklist/committee) -> ReviewDialog opens with 35 item-status selects -> All Completed marks all -> Submit Report -> 'Report submitted' toast -> Wiring Practice Lab row updates to 100% Submitted; Reports tab shows 3 rows incl. view-report dialog with counts 30/2/3 and 85.7%; non-admin sees no checklist add-input, no assign-coord-btn. Super Admin: 3 tabs (Reports/Checklist/Committee, no Conduct Review as expected since not coordinator); Committee shows assign form + coord row with delete; Checklist add-item worked (36 items after add, then cleaned up via API to 35). HOD via direct URL /academic-monitoring: sees Reports tab with 3 dept reports incl. draft (correct hierarchy). Super Admin dashboard loads fine, no console errors from DashboardLayout changes.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "DashboardLayout (HOD nav)", "issue": "HOD role sidebar is MISSING the 'Academic Monitoring' nav item. Only super_admin, institute_admin, principal, lecturer have it (lines 71/79/99/134 of DashboardLayout.jsx). The HOD navigation array (lines 102-122) does NOT include Academic Monitoring, contradicting the requirement 'nav item added for 5 roles'. Route /academic-monitoring works via direct URL for HOD (page renders correctly with Reports/Checklist/Committee tabs and 3 dept reports), so it is purely a nav-menu omission.", "selector": "sidebar nav for role=hod", "priority": "HIGH"},
+      {"component": "AcademicMonitoringPage header", "issue": "React hydration warning: 'In HTML, <div> cannot be a descendant of <p>' — the Badge (renders as <div>) is placed inside a <p> tag at line 49-56 of AcademicMonitoringPage.jsx. Fix: change the <p> to <div> (or wrap Badge outside the <p>).", "selector": "AcademicMonitoringPage.jsx line 49", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_iam_module.py", "/app/test_reports/pytest/iam_results.xml"],
+  "action_items": [
+    "Add { name: 'Academic Monitoring', href: '/academic-monitoring', icon: ShieldCheck } to the HOD case in /app/frontend/src/components/layout/DashboardLayout.jsx (around line 120, before Reports).",
+    "Fix hydration warning in AcademicMonitoringPage.jsx: replace outer <p className=\"text-white/70 ...\"> that wraps the Badge (line 49) with a <div>, or move the Badge sibling out of the <p>."
+  ],
+  "critical_code_review_comments": [
+    "iam.py: `_get_coordinator` matches user across any vertical when current_user has no vertical_id (super admin) — acceptable because super admin uses X-Vertical-ID header for scoping via elsewhere. Confirmed behavior via tests.",
+    "iam.py `_can_review` will return False if the coordinator's vertical_id differs from current_user.vertical_id — good scoping.",
+    "AcademicMonitoringPage.jsx is 728 lines — approaching the 700-line guideline. Consider splitting the 4 tab components (ConductReviewTab, ReportsTab, ChecklistTab, CommitteeTab) into separate files for maintainability.",
+    "No DELETE endpoint for a review draft — testers accumulate drafts. Consider adding DELETE /api/iam/reviews/{id} restricted to the coordinator who created it."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (15/15)", "frontend": "~90% (all core flows work; 1 nav-item bug + 1 hydration warning)"},
+  "test_credentials": "Super Admin admin@sginstitute.in / Sgi@6811#@!; HOD sagar@sginstitute.in / password; Lecturer(Coord) test.lecturer@sginstitute.in / Lect@123. Vertical ID: 71ca9fa5-b145-4072-aafa-76cbd7649672",
+  "seed_data_creation": "Created 1 extra submitted review (Test Lecturer / Wiring Practice Lab / round 1 / 100%) via UI submit test. Created 1 draft (Wiring Practice Lab / round 2 / 50%) via upsert pytest. Both remain in DB — safe for regression. Coordinator assignment for test.lecturer preserved as instructed. Temp checklist item 'TEST_UI_temp_item' was cleaned up.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "IAM module is fully functional backend+frontend for lecturer(coord), super_admin, HOD (via URL). Only pending fixes: (1) add HOD sidebar link, (2) hydration <div-in-p> warning. After fixes, re-verify HOD sidebar contains 'Academic Monitoring' and clicking it navigates to /academic-monitoring; console should be free of the two hydration errors. Total IAM reviews currently in DB: 3 (2 submitted + 1 draft) — do not depend on exact count."
+}

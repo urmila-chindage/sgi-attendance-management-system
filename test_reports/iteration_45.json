@@ -1,0 +1,33 @@
+{
+  "summary": "Iteration 45: Verified vertical_id scoping is now applied ONLY for Super Admin — HOD/Lecturer requests no longer inject vertical_id filter, allowing legacy data (without vertical_id) to be returned. 19/19 pytest cases passed against production URL. Verified: HOD access to /timetable, /subjects, /classes, /dashboard/stats, /syllabus/plans, /institute/departments/my, /infrastructure, /lecture-adjustments, /hod/accounts-status (all 200). Verified Super Admin access to same endpoints WITH X-Vertical-ID header (all 200 with $or legacy fallback). Verified /api/auth/change-password: wrong current -> 400, success -> 200, revert -> 200.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_vertical_scoping_bugfix_v45.py",
+    "/app/test_reports/pytest/v45.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "auth.get_current_user: vertical_id injection for super_admin only reads X-Vertical-ID header — correct. Non-admin roles retain vertical_id from user record. Good.",
+    "routes/timetable.py:206 and routes/classes.py:166,421 correctly gate vertical scoping with `and current_user['role'] == UserRole.SUPER_ADMIN` and use $or {vertical_id: X} / {vertical_id: {$exists: false}} for legacy fallback. Correct pattern.",
+    "routes/timetable.py lecture-adjustments (line ~659) applies vertical scoping via branch $in v_depts only for SUPER_ADMIN — correct, and HOD branch filter (line 666) unconditionally overrides so HOD still sees their dept.",
+    "Bug scope: fix restores HOD/Lecturer access to legacy production data. Note: the 3 original production bugs (adjustment slots empty, HOD timetable empty, syllabus completion after attendance) will resolve once legacy data flows through, but test env has 0 records so cannot fully validate data returned — validated NO ERRORS.",
+    "Consider a one-time migration script to backfill vertical_id on legacy timetable/subjects/classes/departments so the $or legacy branch can eventually be removed for cleaner queries."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_vertical_scoping_bugfix_v45.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "N/A (backend-only test)"},
+  "test_credentials": "HOD sagar@sginstitute.in / password (role=hod). Super Admin admin@sginstitute.in / Sgi@6811#@! (role=super_admin). Engineering vertical_id: 71ca9fa5-b145-4072-aafa-76cbd7649672.",
+  "seed_data_creation": "None — tests are read-only except change_password which reverts to original.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Iteration 45 confirmed vertical scoping bugfix works — all listed endpoints return 200 for HOD (no vertical_id filter applied) and for Super Admin+X-Vertical-ID (with $or legacy fallback). Data count in test env is 0 records for timetable/subjects/classes; end-to-end 'HOD sees timetable slots' and 'adjustment slots list' can only be validated in production with real legacy data. If new bugs on these flows appear, first check whether legacy records have branch matching HOD's department string exactly (case-sensitive)."
+}

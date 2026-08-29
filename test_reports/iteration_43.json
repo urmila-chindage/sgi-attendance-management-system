@@ -1,0 +1,40 @@
+{
+  "summary": "Verified vertical scoping via X-Vertical-ID header for Super Admin. Backend: 7/7 pytest cases passed (users scoped/unscoped, dashboard stats, subjects, classes, departments, lecturers). Frontend: vertical selector shows 'ENG', persists across /students, /lecturers, /classes; localStorage stores sgi_selected_vertical; 64 requests captured with X-Vertical-ID header; dashboard shows 5 Students / 2 Staff / 1 Dept matching Students page (5 rows) and Department table.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "DashboardLayout header (vertical selector)",
+        "issues": [
+          "React hydration warnings in console: '<span> cannot be a child of <option>/<select>' — caused by Emergent visual-editor overlay injecting <span data-ve-dynamic=\"true\"> inside the native <select>. Non-functional (select works) but pollutes console. Consider wrapping the select in a marker that the visual editor skips, or using a shadcn Select."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_vertical_scoping_v43.py",
+    "/app/test_reports/pytest/vertical_scoping_v43.xml"
+  ],
+  "action_items": [
+    "(Optional) Suppress or fix visual-editor overlay <span> injection inside native <select> in DashboardLayout.jsx to remove hydration console warnings.",
+    "Note: /lecturers page currently renders 1 row for Engineering College; backend returns lecturers filtered by vertical + role=lecturer. Executive dashboard vertical card counts 'Staff: 2' which appears to include HOD; verify this is intended semantic (staff vs lecturer). Not a scoping bug."
+  ],
+  "critical_code_review_comments": [
+    "auth.get_current_user reads x-vertical-id only for super_admin role — correctly prevents non-admin roles from spoofing vertical. Good.",
+    "helpers.get_vertical_id in auth.py duplicates the header-read logic; could be reused inside get_current_user for consistency (minor)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_vertical_scoping_v43.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "Super Admin admin@sginstitute.in / Sgi@6811#@! (role=super_admin in body). Login response field is 'access_token' (not 'token').",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Login response returns 'access_token' key. Only 1 vertical exists (Engineering College, id 71ca9fa5-b145-4072-aafa-76cbd7649672). 5 students, 1 lecturer visible on /lecturers page (backend counts 2 staff on dashboard likely including HOD). Vertical selector data-testid='vertical-selector'. localStorage key = 'sgi_selected_vertical'. Backend header name is case-insensitive (x-vertical-id). Console hydration warnings from Emergent visual editor overlay in <select> — cosmetic only."
+}

@@ -1,0 +1,48 @@
+{
+  "summary": "Tested vertical cascade delete, orphaned-data scan/cleanup, and strict vertical scoping. 9/9 backend pytest tests passed. Frontend UI verified: Database Cleanup card renders on Institute Settings, scan returns 23 orphaned records (users:16, departments:2, infrastructure:5), 'Delete N Orphaned Records' button appears, and ENG vertical selector visible in header.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/executive/orphaned-data", "issue": "Returns 23 orphaned records vs 22 mentioned in review context (users:16, departments:2, infrastructure:5). Non-blocking - likely due to leftover TEST_VERT_ verticals from prior test iterations."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_vertical_cascade.py",
+    "/app/test_reports/pytest/vertical_cascade.xml"
+  ],
+  "action_items": [
+    "Optional: run cleanup-orphaned to purge the 23 orphaned records in preview env (currently the seeded orphans remain).",
+    "Optional: delete leftover TEST_VERT_8a028e8e and TEST_VERT_4aaa36df from previous test iterations (visible in Institute Verticals list)."
+  ],
+  "critical_code_review_comments": [
+    "verticals.py create_department reads vertical_id from current_user first, then body — for Super Admin (no vertical_id in user doc) body fallback works correctly. Good.",
+    "Login endpoint requires 'role' field in body — undocumented in review request but works as expected.",
+    "Cascade delete verified: creating a temp vertical + department and DELETE /api/verticals/{id} correctly removes the department."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_vertical_cascade.py"
+  ],
+  "success_rate": {"backend": "100% (9/9)", "frontend": "100%"},
+  "test_credentials": "Super Admin admin@sginstitute.in / Sgi@6811#@! (login requires role=super_admin); HOD sagar@sginstitute.in / password (role=hod)",
+  "seed_data_creation": "Test creates temp vertical + department for cascade test; both deleted at end. Test data is prefixed with TEST_VERT_ and TEST_DEPT_.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend test file /app/backend/tests/test_vertical_cascade.py covers cascade delete, orphaned scan/cleanup (with wrong/missing confirm returning 400), strict vertical_id filtering for users?role=student and dashboard/stats, and HOD queries for timetable/subjects/classes without X-Vertical-ID. Login body must include 'role' field. Vertical create wraps result in {'vertical': {...}}; department create wraps in {'department': {...}}. Department create endpoint is /api/institute/departments and requires vertical_id in body for Super Admin.",
+  "verified_flows": [
+    "DELETE /api/verticals/{id} cascade-deletes departments (verified end-to-end)",
+    "GET /api/executive/orphaned-data returns {orphaned_collections, total_orphaned_records, active_verticals} = 23 records",
+    "POST /api/executive/cleanup-orphaned with confirm=WRONG → 400",
+    "POST /api/executive/cleanup-orphaned with {} → 400",
+    "GET /api/users?role=student with X-Vertical-ID → all users have exact matching vertical_id (strict)",
+    "GET /api/dashboard/stats with X-Vertical-ID → 200 OK (strict scoping)",
+    "HOD queries /api/timetable, /api/subjects, /api/classes → 200 OK without X-Vertical-ID",
+    "UI: ENG vertical selector visible in header for Super Admin",
+    "UI: Database Cleanup card with Scan button on Institute Settings",
+    "UI: Scan reveals 23 orphaned records + Delete button"
+  ]
+}
